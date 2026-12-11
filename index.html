@@ -3,65 +3,53 @@
   <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=width-device,initial-scale=1.0">
-  <title>Meterline-Save on LLM API costs</title>
+  <title>Meterline Cost Optimizer</title>
   <style>
-    body{font-family:arial,sans-serif;margin:0;background:#f8f9ff;color:#111;text-align:center;}
-    header{padding:20px;display:flex;justify-content:space-between;max-width:900px;margin:auto;}
-    .logo{font-weight:bold;font-size:22px;}
-    .btn{background:#4f46e5;color:white;padding:12px 22px;border:none;border-radius:8px;cursor:pointer;font-size:16px;}
-    .hero{padding:60px 20px;max-width:700px;margin:auto;}
-    .hero h1{font-size:42px;line-height:1.2;}
-    .hero p{font-size:18px;color:#555;}
-    .box{background:white;padding:25px;border-radius:12px;max-width:600px;margin:20px auto;box-shadow:0 4px 20px rgba(0,0,0,0.08);text-align:left;}
-    input,select{width:100%;padding:12px;margin:8px 0;border:1px solid #ddd;border-radius:8px;box-sizing:border-box;}
-    label{font-weight:bold;font-size:14px;}
+    body{font-family:Arial;background:#f2f2f2;padding:15px;margin:0}
+    .hero{text-align:center;padding:20px}
+    .hero h1{font-size:42px;line-height:1.2;margin:0}
+    .hero p{font-size:18px;color:#555}
+    .box{background:white;padding:25px;border-radius:12px;max-width:600px;margin:20px auto;box-shadow:0 4px 20px rgba(0,0,0,0.08);text-align:left}
+    label{font-weight:bold}
+    input,select{width:100%;padding:10px;margin:8px 0 15px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
+    button{width:100%;padding:12px;background:#6c5ce7;color:white;border:none;border-radius:8px;font-size:16px;cursor:pointer}
+    #result{margin-top:15px;font-size:18px;font-weight:bold;line-height:1.6}
   </style>
   </head>
   <body>
     <header>
-      <div class="logo">Meterline</div>
-      <div>Free Tool • No Login</div>
-    </header>
+      <div class="hero">
+      <h1>Meterline Cost Optimizer</h1>
+        <p>Save 60% on your AI cost</p>
+      </div>
     <div class="box">
-      <h1>Stop Overlaying for AI.Find your Cheapest Model </h1>
-      <p>Enter your workload.we tell you what you spend today,which cheaper model can do the same job,and how much you save.</p>
-    </div>
-    <div class="box">
-    <h2>Describe your workload</h2>
-      <p>Tell us in plain English.Example:We run a support bot,40k chats a month</p>
-      <textarea id="plainText" rows="3" style="width:100%;padding:12px;border-radius:8px;border:1px solid #ddd;" placeholder="Describe your workload in plain English...."></textarea>
-      <button onclass="btn" onclick="alert('Day 2:AI will convert this to form')">Convert to Form</button>
-      <hr style="margin:20px 0;">
-      <label>Current Model</label>
+    <label>Model</label>
       <select id="model">
-        <option>GPT-4o-OpenAI</option>
-        <option>GPT-4o-mini-OpenAI</option>
-        <option>Claude Sonnet-Anthropic</option>
-        <option>Gemini 1.5 Pro-Google</option>
-        <option>DeepakSeek Chat-DeepakSeek</option>
-        <option>Llama 3-Groq</option>
+      <option value="gpt">GPT-4o</option>
+        <option value="claude">Claude</option>
+        <option value="DeepakSeek"></option>
       </select>
-      <label>Requests per Month</label>
-      <input type="number" id="requests" placeholder="eg.40000" value="40000">
-      <label>Average Input Tokens per request</label>
-      <input type="number" id="inputTokens" placeholder="eg.1000" value="1000">
-      <label>Average Output Tokens per request</label>
-      <input type="number" id="outputTokens" placeholder="eg.300" value="300">
-      <button class="btn" style="width:100%;margin-top:10px" onclick="calculate()">Calculate My Savings</button>
-      <div id="result" style="margin-top:15px;font-size:18px;font-weight:bold"></div>
+    <label>No. of Requests</label>
+    <input type="number" id="requests" value="40000">
+    <label>Input Tokens per Request</label>
+    <input type="number" id="inputTokens" value="1000">
+    <label>Output Tokens per Request</label>
+    <input type="number" id="outputTokens" value="300">
+    <button onclick="calculate()">Calculate My Savings</button>
+    <div id="result"></div>
     </div>
-    <p style="color:#777;padding-bottom:30px;">Built by Sravanthi • Day 1-Meterline Cost Optimizer</p>
     <script>
       function calculate(){
-        alert("Button is working!");
-        let req=document.getElementById('requests').value;
-        let inp=document.getElementById('inputTokens').value;
-        let out=document.getElementById('outputTokens').value;
-        //Simple Demo:GPT-4o price $2.50/1M input,$10/1M output
+        let req=Number(document.getElementById('requests').value)||0;
+        let inp=Number(document.getElementById('inputTokens').value)||0;
+        let out=Number(document.getElementById('outputTokens').value)||0;
         let cost=(req*inp/1000000*2.5)+(req*out/1000000*10);
-        let optimized=cost*0.4;
+        let optimized=cost * 0.4;
         let saving=cost-optimized;
-        document.getElementById('result').innerHTML="Current Cost:$"+cost.toFixed(2)+"/month<br>optimized Cost:$'+optimized.toFixed(2)="<br>You Save:$"+saving.toFixed(2)+"/month";
+        document.getElementById('result').inner.HTML=
+          "Current Cost:$"+ cost.toFixed(2) +"/month<br>" +
+          "optimized Cost:$" + optimized.toFixed(2) +"/month<br>"+
+          "You Save:$ +saving.toFixed(2)+*/month";
       }
         </script>
   </body>
