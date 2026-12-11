@@ -23,8 +23,7 @@
     <textarea id="plainText" rows="3" placeholder="Example:We run a support bot on GPT-4o,about 40k chats a month,long system prompt,and anightly job that tags 200k tickets."></textarea>
     <button onclick="fillFromText()" style="background:#059669">Convert to form using AI</button>
     <p class="small">AI will fill the form below.You can edit before calculating</p>
-    <div id="lines"></div>
-    <button onclick="addLine()" style="background:#fff;color:#2563eb;border:1px solid #2563eb">+Add Another World Line</button>
+    <div id="lines"><div class="line"><label>Current Model</label><select class="model"><option>OpenAI-GPT-4o(Flagship)</option><option>OpenAI-GPT-4o Mini(Mid)</option><option>Anthropic-Clsude Sonnet 4(Flagship)</option><option>Google-Gemini 2.5 Pro(Flagship)</option><option>Mistral-Mistral Large(Flagship)</option><option>DeepakSeek-DeepakSeek chat V3(Flagship)</option>Groq-Llama 3.3 70B(flagship Open)</option></select><label>Requests per month</label><input class="req" type="number" value="40000"><label>Avg Input Tokens</label><input class="inp" type="number" value="1000"><label>Avg Tokens</label><input class="out" type="number" value="300"><label>Task Type</label><select class="task"><option>chat</option><option>summarisation</option><option>classification/extraction</option></select><label>quality</label><select class="quality"><option>must stay frontier</option><option>good enough is fine</option></select><label>Caching%</label><input class="cache" type="number" vlaue="40"><label>batch%</label><input class="batch" type="number" value="20"></div></div>
     <br><br>
     <button onclick="calculate()">Calculate Savings</button>
     <div id="result"></div>
