@@ -43,13 +43,13 @@
         let req=Number(document.getElementById('requests').value)||0;
         let inp=Number(document.getElementById('inputTokens').value)||0;
         let out=Number(document.getElementById('outputTokens').value)||0;
-        let cost=(req*inp/1000000*2.5)+(req*out/1000000*10);
-        let optimized=cost * 0.4;
+        let inputCost=req*inp/1000000*2.5;
+        let outputCost=req*out/1000000*10;
+        let cost=inputCost+outputCost;
+        let optimized=cost*0.4;
         let saving=cost-optimized;
-        document.getElementById('result').inner.HTML=
-          "Current Cost:$"+ cost.toFixed(2) +"/month<br>" +
-          "optimized Cost:$" + optimized.toFixed(2) +"/month<br>"+
-          "You Save:$ +saving.toFixed(2)+*/month";
+        let resultBox=document.getElementById('result');
+        resultBox.innerHTML="Current Cost:$" + cost.toFixed(2) + "/month<br>" + "optimized cost:$" + optimized.toFixed(2) + "/month<br>" + "you Save:$" + saving.tiFixed(2) + "/month"; 
       }
         </script>
   </body>
