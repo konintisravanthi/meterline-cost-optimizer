@@ -1,57 +1,110 @@
 <!DOCTYPE html>
-<html lang="en">
+<html>
   <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=width-device,initial-scale=1.0">
-  <title>Meterline Cost Optimizer</title>
-  <style>
-    body{font-family:Arial;background:#f2f2f2;padding:15px;margin:0}
-    .hero{text-align:center;padding:20px}
-    .hero h1{font-size:42px;line-height:1.2;margin:0}
-    .hero p{font-size:18px;color:#555}
-    .box{background:white;padding:25px;border-radius:12px;max-width:600px;margin:20px auto;box-shadow:0 4px 20px rgba(0,0,0,0.08);text-align:left}
-    label{font-weight:bold}
-    input,select{width:100%;padding:10px;margin:8px 0 15px 0;border:1px solid #ccc;border-radius:8px;box-sizing:border-box}
-    button{width:100%;padding:12px;background:#6c5ce7;color:white;border:none;border-radius:8px;font-size:16px;cursor:pointer}
-    #result{margin-top:15px;font-size:18px;font-weight:bold;line-height:1.6}
-  </style>
+    <meta name="viewport" content="width=device-width,initial-scale=1.0">
+    <title>MeterLine-Save 60% on LLM Cost</title>
+    <style>
+      body{font-family:Arial;background:#f4f6f8;padding:15px}
+      .box{background:white;max-width:600px;margin:auto;padding:20px;border-radius:12px}
+      h1{margin:0} p{color:#555}
+      label{font-weight:bold;font-size:13px}
+      input,select,textarea{width:100%;padding:10px;margin:6px 0 12px 0;box-sizing:border-box:1px solid #ccc;border-radius:6px}
+      button{width:100%;padding:12px;background:#2563eb;color:white;border:none;border-radius:8px;font-size:16px;cursor:pointer}
+      .line{border:1px solid #ddd;padding:12px;border-radius:8px;margin-bottom:12px;background:#fafafa}
+      #result{margin-top:15px;font-weight:bold;line-height:1.8;background:#eef6ff;padding:12px;border-radius:8px}
+      .small{font-size:12px;color:#777}
+    </style>
   </head>
-  <body>
-    <header>
-      <div class="hero">
-      <h1>Meterline Cost Optimizer</h1>
-        <p>Save 60% on your AI cost</p>
-      </div>
-    <div class="box">
-    <label>Model</label>
-      <select id="model">
-      <option value="gpt">GPT-4o</option>
-        <option value="claude">Claude</option>
-        <option value="DeepakSeek"></option>
-      </select>
-    <label>No. of Requests</label>
-    <input type="number" id="requests" value="40000">
-    <label>Input Tokens per Request</label>
-    <input type="number" id="inputTokens" value="1000">
-    <label>Output Tokens per Request</label>
-    <input type="number" id="outputTokens" value="300">
-    <button onclick="calculate()">Calculate My Savings</button>
+<body>
+  <div class="box">
+    <h1>MeterLine Cost Optimizer</h1>
+    <p>Describe your workload,see how much you can save.</p>
+    <label>Describe your workload in plain Engkish(AI Intake)</label>
+    <textarea id="plainText" rows="3" placeholder="Example:We run a support bot on GPT-4o,about 40k chats a month,long system prompt,and anightly job that tags 200k tickets."></textarea>
+    <button onclick="fillFromText()" style="background:#059669">Convert to form using AI</button>
+    <p class="small">AI will fill the form below.You can edit before calculating</p>
+    <div id="lines"></div>
+    <button onclick="addLine()" style="background:#fff;color:#2563eb;border:1px solid #2563eb">+Add Another World Line</button>
+    <br><br>
+    <button onclick="calculate()">Calculate Savings</button>
     <div id="result"></div>
-    </div>
-    <script>
-      <alert("Script Loaded!");
-      function calculate(){
-        let req=Number(document.getElementById('requests').value)||0;
-        let inp=Number(document.getElementById('inputTokens').value)||0;
-        let out=Number(document.getElementById('outputTokens').value)||0;
-        let inputCost=req*inp/1000000*2.5;
-        let outputCost=req*out/1000000*10;
-        let cost=inputCost+outputCost;
-        let optimized=cost*0.4;
-        let saving=cost-optimized;
-        let resultBox=document.getElementById('result');
-        resultBox.innerHTML="Current Cost:$" + cost.toFixed(2) + "/month<br>" + "optimized cost:$" + optimized.toFixed(2) + "/month<br>" + "you Save:$" + saving.tiFixed(2) + "/month"; 
+  </div>
+  <script>
+    let models={
+      "OpenAI-GPT-4o(Flagship)":{input:2.5,output:10,provider:"OpenAI"},
+      "OpenAI-GPT-4o Mini(Mid)":{input:0.15,output:0.6,provider:"OpenAI"},
+    "OpenAI-gpt-4o Nano<Small)":{input:0.05,output:0.1,provider:"OpenAI"},
+    "Anthropic-Claude Sonnet 4(Flagship)":{input:3,output:15,provider:"Anthropic"},
+      "Anthropic-Claude Haiku 3.5(Mid)":{input:0.8,output:4,provider:Anthropic"},
+      "Anthropic-Claude Haiku 3(Small)":{input:0.25,output:output:1.25,provider:"Anthropic"},
+      "Google-Gemini 2.5 Pro(Flagship)":{input:1.25,output:10,provider:"Google"}'
+      "Google-Gemini 2.5 Flash(Mid)":{input:0.3,output:2.5,provider:"Google"},
+    "Google-Gemini 2.0 Flash-Lite(Small)":{input:0.075,output:0.3,provider:"Google"},
+    "Mistral-Mistral Large(Flagship)":{input2,output:6,provider:"Mistral"},
+    "Mistral-Mistral Medium(Mid)":{input:0.4,output:2,provider:"Mistral"},
+    "Mistral-Mistral Small(Small)":{input:0.1,output:0.3,provider:"Mistral"},
+    "DeepakSeek-DeepakSeek Chat V3(Flagship)":{inout,0.27,output:1.1,provider:"DeepakSeek"},
+    "DeepakSeek-DeepakSeek Reasoner(Mid)":{input:0.55,output:2.19,provider:"DeepakSeek"},
+    "DeepakSeek-DeepakSeek Coder(Small)":{input:0.14,output:0.28,provider:"DeepakSeek"},
+    "Groq-Llama 3.3 70B(Flagship Open)":{input:0.59,output:0.79,provider:"Groq"},
+    "Groq-Llama 3.1 8B(Mid Open)":{input:0.05output:0.08,provider:"Groq"},
+    "Groq-Llama 3.2 1B(Small Open)":{input:0.02,output:0.03,provider:"Groq"},
+    }
+    function modelOptions(){
+      let h="";
+      for(let k in models){h+="<option>"+k+"</option>
+        return h;
+                          }
+      function affLine(){
+        let div=document.createElement("div");
+        div.className="line";
+        div.innerHTML=
+          "<label>Current Model</label><select class='model'>"+modelOptions()+"</select>"+
+          "<label>Requests per month</label><input class='req'type='number'value='40000'>"+
+          "<label>Avg Inputs Tokens/request</label><input class='inp' type='number' value='1000'>"+
+          "<label>Avg Output Tokens/request</label><input class='out' type='number'value='300'>"+
+          "<label>Task Type</label><select class='task'><option>chat</option><option>classifivation/extraction</option><option>summarisation</option>code generation</option><option>RAG/Q&A</option><option>agentic/multi-step</option></select>"+
+          "<label>Quality Requirement</label>,select class='quality'><option>must stay frontier</option><option>good enough is fine</option><option>cheapest that works</option></select>"+
+          "<label>% Input that is repeated prefix(for catching)</label><input class='cache' type='number' value='40'>"+
+          "<label>% Requests that can wait 24h (for batch)</label><input class='batch' type='number' value='20'>";
+        document.getElementById("lines").appendChild(div);
       }
-        </script>
-  </body>
+      addLine();
+      function fillFormText(){
+        let t=document.getElementById("plainText").value.toLowerCase();
+        if(!t){ alert("please describr your workload first");return;}
+        let first =document.querySelector(".line");
+        if(t.includes("40k")||t.includes("40000"))first.querySelector(".req").value=40000;
+        if(t.includes("200k")||t.includes("200000"))first.querySelector(".req").value=200000;
+        if(t.includes("support"))||t.includes("chat")first.querySelector(".task").value="chat";
+          if(t.includes("summar"))first.querySelector(".task").value="summarisation";
+        if(t.includes("tag")||t.includes("classif"))first.querySelector(".task").value="classification/extraction";
+        alert("Filled from text-please review and edit before calculating.Values were inferred.");
+      }
+      function calculate(){
+        let totalCurrent=0,totalOpt=0;
+        let lines=document.querySelectorAll(".line");
+        let.forEach(function(1){
+          let m=models[1.querySelector(".model").value];
+          let req Number(1.querySelector(".req").value)||0;
+          let inp=Number(1.querySelector(".inp").value)||0;
+          let out=Number(1.querySelector(".out").value||0;
+          let cacheP=Number(1.querySelector(".cache").value)||0;
+          let batchP=Number(1.querySelector(".batch").value||0;
+          let current=(req*inp/1000000*m.input)+req*out/1000000*m.output);
+          let cacheSave=current*0.5*(cacheP/100)*0.5;
+          let afterCache=current-cacheSave;
+          let batchSave=afterCache*(batchP/100)*0.5;
+          let afterBatch=afterCache-batchSave;
+          let optimized=afterbatch*0.8;
+          totalCurrent+=current;
+          totalOpt+=optimized;
+        });
+        let saving=totalCurrent-totalOpt;
+        let annual=saving*12;
+        document.getElementById("result").innerHTML="Current Monthly Spand:$"+totlaCurrent.toFixed(2)+"<br>Optimized Monthly Spend:$"+totaOPt.toFixed(2)+"<br>You Save:$"+saving.toFixed(2)+"/month<br>Annual Savings:$"+annual.toFixed(2)+'/year<br><br>Levers applied in order:caching->Batch->Meterline 20% Committed Discount.No double-counting,";
+      }                   
+  </script>
+    
+</body>
 </html>
