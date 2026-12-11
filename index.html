@@ -46,9 +46,9 @@
       <label>Average Input Tokens per request</label>
       <input type="number" id="inputTokens" placeholder="eg.1000" value="1000">
       <label>Average Output Tokens per request</label>
-      <input id="number" id="outputTokens" placeholder="eg.300" value="300">
-      <button class="btn" style="width:100%;margin-top:10px;" onclick="calculate()">Calculate My Savings</button>
-      <div id="result" style="margin-top:20px;font-size:18px;font-weight:bold;"></div>
+      <input type="number" id="outputTokens" placeholder="eg.300" value="300">
+      <button class="btn" style="width:100%;margin-top:10px" onclick="calculate()">Calculate My Savings</button>
+      <div id="result" style="margin-top:15px;font-size:18px;font-weight:bold"></div>
     </div>
     <p style="color:#777;padding-bottom:30px;">Built by Sravanthi • Day 1-Meterline Cost Optimizer</p>
     <script>
@@ -58,7 +58,7 @@
         let out=document.getElementById('outputTokens').value;
         //Simple Demo:GPT-4o price $2.50/1M input,$10/1M output
         let cost=(req*inp/1000000*2.5)+(req*out/1000000*10);
-        let optimized=cost-optimized;
+        let optimized=cost*0.4;
         let saving=cost-optimized;
         document.getElementById('result').innerHTML="Current Cost:$"+cost.toFixed(2)+"/month<br>optimized Cost:$'+optimized.toFixed(2)="<br>You Save:$"+saving.toFixed(2)+"/month";
       }
