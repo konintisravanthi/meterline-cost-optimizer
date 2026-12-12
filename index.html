@@ -54,11 +54,23 @@
       for(let k in models){h+="<"+"option>"+k+"<"+"/option>"}
         return h;
                           }
+    function updateModels(sel){
+      let line=sel.parentElement;
+      let modelSelect=line.querySelector('.model');
+      let provider=sel.value;
+      let h="";
+      for(let k in models){
+        if models[k].provider===provider){
+          h+="<option>"+k+"</option>
+        }
+      }
+      modelSelect.innerHTML=h;
+    }
       function addLine(){
         let div=document.createElement("div");
         div.className="line";
         div.innerHTML=
-          "<label>Current Provider</label><select class='provider' onchange='updateModels(this)'>><option>OpenAI</option><option>Anthropic</option><option>Google</option><option>xAI</option><option>DeepSeek</option></select>"+
+          "<label>Current Provider</label><select class='provider' onchange='updateModels(this)'><option>OpenAI</option><option>Anthropic</option><option>Google</option><option>xAI</option><option>DeepSeek</option></select>"+
           "<label>Current Model</label><select class='model'>"+modelOptions()+"</select>"+
           "<label>Requests per month</label><input class='req'type='number'value='40000'>"+
           "<label>Avg Inputs Tokens/request</label><input class='inp' type='number' value='1000'>"+
