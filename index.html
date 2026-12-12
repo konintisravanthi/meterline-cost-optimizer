@@ -58,7 +58,7 @@
         let div=document.createElement("div");
         div.className="line";
         div.innerHTML=
-          "<label>Current Provider</label><select class='provider'><option>OpenAI</option><option>Anthropic</option><option>Google</option><option>xAI</option><option>DeepSeek</option></select>"+
+          "<label>Current Provider</label><select class='provider' onchange='updateModels(this)'>><option>OpenAI</option><option>Anthropic</option><option>Google</option><option>xAI</option><option>DeepSeek</option></select>"+
           "<label>Current Model</label><select class='model'>"+modelOptions()+"</select>"+
           "<label>Requests per month</label><input class='req'type='number'value='40000'>"+
           "<label>Avg Inputs Tokens/request</label><input class='inp' type='number' value='1000'>"+
