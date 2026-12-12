@@ -81,16 +81,16 @@
         alert("Filled from text-please review and edit before calculating.Values were inferred.");
       }
       function calculate(){
+        let tc=0,to=0;
         let totalCurrent=0,totalOpt=0;
-        let lines=document.querySelectorAll(".line");
-        let.forEach(function(1){
-          let m=models[1.querySelector(".model").value];
+        document.querySelectorAll(".line").forEach(function(1){
+          let m=models[1.querySelector(".model").value]||{input:2.5,output:10};
           let req Number(1.querySelector(".req").value)||0;
           let inp=Number(1.querySelector(".inp").value)||0;
           let out=Number(1.querySelector(".out").value||0;
-          let cacheP=Number(1.querySelector(".cache").value)||0;
-          let batchP=Number(1.querySelector(".batch").value||0;
-          let current=(req*inp/1000000*m.input)+req*out/1000000*m.output);
+          let cP=Number(1.querySelector(".cache").value)||0;
+          let bP=Number(1.querySelector(".batch").value||0;
+          let cur=(req*inp/1000000*m.input)+req*out/1000000*m.output);
           let cacheSave=current*0.5*(cacheP/100)*0.5;
           let afterCache=current-cacheSave;
           let batchSave=afterCache*(batchP/100)*0.5;
