@@ -95,7 +95,7 @@
         for(let o of m.options){
           o.hidden=!o.text.toLowerCase().includes(prov);
         }
-        for(let o of m.options){if(!o.hidden){m.value=0.value;break;}}
+        for(let o of m.options){if(!o.hidden){m.value=o.value;break;}}
       }
       function calculate(){
         let tc=0,to=0;
