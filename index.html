@@ -84,7 +84,7 @@
         let first =document.querySelector(".line");
         if(t.includes("40k")||t.includes("40000"))first.querySelector(".req").value=40000;
         if(t.includes("200k")||t.includes("200000"))first.querySelector(".req").value=200000;
-        if(t.includes("support"))||t.includes("chat")first.querySelector(".task").value="chat";
+        if(t.includes("support")||t.includes("chat"))first.querySelector(".task").value="chat";
           if(t.includes("summar"))first.querySelector(".task").value="summarisation";
         if(t.includes("tag")||t.includes("classif"))first.querySelector(".task").value="classification/extraction";
         alert("Filled from text-please review and edit before calculating.Values were inferred.");
@@ -93,7 +93,7 @@
         let prov=sel.value.toLowerCase();
         let m=document.querySelector(".model")
         for(let o of m.options){
-          0.hidden=lo.text.toLowerCase().include(prov);
+          0.hidden=!o.text.toLowerCase().includes(prov);
         }
         for(let o of m.options){if(!o.hidden){m.value=0.value;break;}}
       }
