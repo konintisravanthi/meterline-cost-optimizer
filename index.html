@@ -105,13 +105,14 @@
           let req=Number(l.querySelector(".req").value)|| 0;
           let inp=Number(l.querySelector(".inp").value|| 0;
           let out=Number(l.querySelector(".out").value|| 0;
-          let cp=Number("l.querySelector(".cache").value|| 0;
-          let bp=Number("l.querySelector(".batch").value|| 0;
+          let cp=Number(l.querySelector(".cache").value|| 0;
+          let bp=Number(l.querySelector(".batch").value|| 0;
           let cur=(req*inp/1000000*m.input)+
             (req*out/1000000*m.output);
           let cacheSave=cur*0.5*(cp/100)*0.5;
-          ler afterCache=cur-cacheSave;
-          let batchSave=afterCache-batchSave;
+          let afterCache=cur-cacheSave;
+          let batchSave=afterCache*(bp/100)*0.5;
+          let afterBatch=afterCache-batchSave;
           let optimized=afterBatch*0.8;
           totalCurrent+=cur;
           totalOpt+=optimized;
