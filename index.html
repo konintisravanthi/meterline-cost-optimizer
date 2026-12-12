@@ -93,7 +93,7 @@
         let prov=sel.value.toLowerCase();
         let m=document.querySelector(".model")
         for(let o of m.options){
-          0.hidden=!o.text.toLowerCase().includes(prov);
+          o.hidden=!o.text.toLowerCase().includes(prov);
         }
         for(let o of m.options){if(!o.hidden){m.value=0.value;break;}}
       }
