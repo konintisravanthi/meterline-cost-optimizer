@@ -122,6 +122,7 @@
           totalOpt+=optimized;
         });
         let saving=totalCurrent-totalOpt;
+        let annual=saving*12;
         let out="Current:$"+totalCurrent.toFixed(2)+"|Optimized:$"+totalOpt.toFixed(2)+"|Save:$"+saving.toFixed(2)+"|Annual:$"+annual.toFixed(2);
         document.getElementById("result").innerHTML=out;
       }                   
