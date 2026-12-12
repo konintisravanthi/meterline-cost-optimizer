@@ -103,10 +103,10 @@
         document.querySelectorAll(".line").forEach(function(l){
           let m=models[l.querySelector(".model").value]||{input:2.5,output:10};
           let req=Number(l.querySelector(".req").value)|| 0;
-          let inp=Number(l.querySelector(".inp").value|| 0;
-          let out=Number(l.querySelector(".out").value|| 0;
-          let cp=Number(l.querySelector(".cache").value|| 0;
-          let bp=Number(l.querySelector(".batch").value|| 0;
+          let inp=Number(l.querySelector(".inp").value)|| 0;
+          let out=Number(l.querySelector(".out").value)|| 0;
+          let cp=Number(l.querySelector(".cache").value)|| 0;
+          let bp=Number(l.querySelector(".batch").value)|| 0;
           let cur=(req*inp/1000000*m.input)+
             (req*out/1000000*m.output);
           let cacheSave=cur*0.5*(cp/100)*0.5;
