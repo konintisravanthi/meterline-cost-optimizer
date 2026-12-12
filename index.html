@@ -89,6 +89,14 @@
         if(t.includes("tag")||t.includes("classif"))first.querySelector(".task").value="classification/extraction";
         alert("Filled from text-please review and edit before calculating.Values were inferred.");
       }
+      function filterModels(sel){
+        let prov=sel.value.toLowerCase();
+        let m=document.querySelector(".model")
+        for(let o of m.options){
+          0.hidden=lo.text.toLowerCase().include(prov);
+        }
+        for(let o of m.options){if(!o.hidden){m.value=0.value;break;}}
+      }
       function calculate(){
         let tc=0,to=0;
         let totalCurrent=0,totalOpt=0;
