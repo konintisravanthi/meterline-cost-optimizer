@@ -118,8 +118,8 @@
           totalOpt+=optimized;
         });
         let saving=totalCurrent-totalOpt;
-        let annual=saving*12;
-        document.getElementById("result").innerHTML="Current Monthly Spand:$"+totalCurrent.toFixed(2)+"<br>Optimized Monthly Spend:$"+totalOPt.toFixed(2)+"<br>You Save:$"+saving.toFixed(2)+"/month<br>Annual Savings:$"+annual.toFixed(2)+'/year<br><br>Levers applied in order:caching->Batch->Meterline 20% Committed Discount.No double-counting,";
+        let out="Current:$"+totlaCurrent.toFixed(2)+"|Optimized:$"+totalOpt.toFixed(2)+"|Save:$"+"saving.toFixed(2)+"|Annual:$"+annual.toFixed(2);
+        document.getElementById("result").innerHTML=out;
       }                   
   </script>
     
