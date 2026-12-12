@@ -24,7 +24,7 @@
     <button onclick="fillFromText()" style="background:#059669">Convert to form using AI</button>
     <p class="small">AI will fill the form below.You can edit before calculating</p>
     <div id="lines"><div class="line"><label>Current provider</label>
-    <select class="provider">
+    <select class="provider" onchange="filterModels(this)">
         <option>OpenAI</option>
         <option>Anthropic</option>
         <option>Google</option>
