@@ -149,8 +149,36 @@
         let annual=saving*12;
         let out="Current:$"+totalCurrent.toFixed(2)+"|Optimized:$"+totalOpt.toFixed(2)+"|Save:$"+saving.toFixed(2)+"|Annual:$"+annual.toFixed(2);
         document.getElementById("result").innerHTML=out;
-      }                   
+      }
+    function showResults(){
+      let top3=[
+        {name:"Groq-Llama 3.2 1B",cost:0.05},
+        {name:"DeepSeek v3.1",cost:0.27},
+        {name:"Groq-Llama 3.3 70B",cost:0.59}
+        ];
+      let html="<h3>Top 3 Cheapest:</h3>";
+      top3.forEach(m,i)=>{
+        html+='<p>${i+1}.${m.name}-$${m.cost}/1M tokens</p>';
+      });
+      document.getElementById("top3").innerHTML=html;
+      let totalCost=top3[0].cost*100;
+      let msgEL=document.getElementById("savingsMsg");
+      if(totalCost>=1000){
+        msgEL.innerText="🔴 High Cost! Use Caching+Batch-Save 20%+";
+        msgEL.style.color="red";
+      }else if(totalCost<=50){
+        msgEL.innerText="🟢Low Cost! You are saving well!";
+        msgEL.style.color="green";
+      }else{
+        msgEL.innerText="🟡Medium Cost! Try Routing";
+        msgEL.style.color="yellow";
+      }
+      document.getElementById("results").style.display="block";
+    }
   </script>
-    
+    <div id="results" style="display:none;">
+      <div id="top3"></div>
+      <h3 id="savingsMsg"></h3>
+    </div>
 </body>
 </html>
