@@ -157,7 +157,7 @@
         {name:"Groq-Llama 3.3 70B",cost:0.59}
         ];
       let html="<h3>Top 3 Cheapest:</h3>";
-      top3.forEach(m,i)=>{
+      top3.forEach((m,i)=>{
         html+='<p>${i+1}.${m.name}-$${m.cost}/1M tokens</p>';
       });
       document.getElementById("top3").innerHTML=html;
