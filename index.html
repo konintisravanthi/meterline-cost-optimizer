@@ -158,7 +158,7 @@
         ];
       let html="<h3>Top 3 Cheapest:</h3>";
       top3.forEach((m,i)=>{
-        html+='<p>${i+1}.${m.name}-$${m.cost}/1M tokens</p>';
+        html+=`<p>${i+1}.${m.name}-$${m.cost}/1M tokens</p>`;
       });
       document.getElementById("top3").innerHTML=html;
       let totalCost=top3[0].cost*100;
