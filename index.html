@@ -66,6 +66,13 @@
       }
       return{cost:normalCost,msg:"Normal-No Discount"};
     }
+    function getBestModel(tokens){
+      if(tokens<1000){
+      return{model:"Groq-Llama 3.2 1B(Small Open)",msg:"Small question-cheap Model"};
+    }else{
+      return{model:"Groq-Llama 3.3 70B(Flagship Open)",msg:"NBig question-Powerful Model"};
+    }
+    }
     function modelOptions(){
       let h="";
       for(let k in models){h+="<"+"option>"+k+"<"+"/option>"}
