@@ -58,6 +58,14 @@
       cache[question]=true;
         return{cost:cost,msg:"New Calculation"};
     }
+    function getBatchCost(totalTokens,price,count){
+      let normalCost=(totalTokens/1000)*price;
+      if(count>=10){
+        let finalCost=normalCost*0.8;
+        return{cost:finalCost,msg:"Batch-20% Discount Applied!"};
+      }
+      return{cost:normalCost,msg:"Normal-No Discount"};
+    }
     function modelOptions(){
       let h="";
       for(let k in models){h+="<"+"option>"+k+"<"+"/option>"}
