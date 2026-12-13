@@ -49,6 +49,15 @@
     "Groq-Llama 3.1 8B(Mid Open)":{input:0.05,output:0.08,provider:"Groq"},
     "Groq-Llama 3.2 1B(Small Open)":{input:0.02,output:0.03,provider:"Groq"},
     }
+    let cache={};
+    function getCostWithCache(question,tokens,price){
+      if(cache[question]){
+        return{cost:0,msg:"From Cache-Free!"};
+      }
+      let cost=(tokens/1000)*price;
+      cache[question]=true;
+        return{cost:cost,msg:"New Calculation"};
+    }
     function modelOptions(){
       let h="";
       for(let k in models){h+="<"+"option>"+k+"<"+"/option>"}
