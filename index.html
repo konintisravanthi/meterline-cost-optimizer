@@ -29,6 +29,13 @@
     <button onclick="showResults()">Show Results</button>
     <div id="result"></div>
   </div>
+  <hr>
+  <h3>Get your Savings Reports</h3>
+  <input id="email" type="email" placeholder="Enter your email" style="width:100%;padding:10px;margin-bottom:10px;">
+  <button onclick="saveLead()" style="margin-bottom:10px;">Send Report</button>
+  <p id="leadMsg"></p>
+  <button onclick="copyLink()">Copy Shareable Link</button>
+  <p id="shareMsg"></p>
   <script>
     let models={
       "OpenAI-GPT-4o(Flagship)":{input:2.5,output:10,provider:"OpenAI"},
@@ -175,6 +182,24 @@
         msgEL.style.color="yellow";
       }
       document.getElementById("results").style.display="block";
+    }
+    function updateShareLink(){
+      let req=document.querySelector(.'req').value;
+      let url=window.location.origin + window.location.pathname + "?req="+req;
+      return url;
+    }
+    function copyLink(){
+      let link=updateShareLink();
+      navigator.clipboard.writeText(link);
+      document.getElementById('shareMsg').innerText="Link Copied:" + link;
+    }
+    function saveLead(){
+      let email=document.getElementById('email').value;
+      if(!email.includes('@')){
+        document.getElementById('leadMsg').innerText="Please enter valid email";
+        return;
+      }
+      document.getElementById('leadMsg').innerText="Thanks! Report will be sent to" + email;
     }
   </script>
     <div id="results" style="display:none;">
