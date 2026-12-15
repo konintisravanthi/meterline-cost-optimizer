@@ -1,0 +1,9 @@
+name: CI
+on: [push]
+jobs:
+  test:
+    runs-on: ubantu-latest
+    steps:
+      -uses: actions/checkout@v4
+      -name: Check files exist
+         run: ls README.md ARCHITECTURE.md TESTS.md
